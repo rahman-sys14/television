@@ -109,7 +109,6 @@
   </script>
 
 
-  <!--vedio section-->
   <section class="hero">
     <video autoplay muted loop playsinline class="background-video">
       <source src="videos/home1ved.mp4" type="video/mp4">
@@ -119,7 +118,7 @@
     <div class="hero-content">
       <h1>Experience Television Like Never Before</h1>
       <p>Your world of entertainment in one place.</p>
-      <a href="home1.html" class="hero-btn">Explore Now</a>
+      <a href="home1.html" class="explore-btn">Explore</a>
     </div>
   </section>
 
@@ -234,6 +233,56 @@
     </div>
   </section>
 
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.querySelector('.trending-container');
+
+      // Duplicate cards for infinite scroll
+      const originalCards = container.innerHTML;
+      container.innerHTML += originalCards;
+
+      let scrollSpeed = 0.5; // pixels per frame, slow for TV style
+      let intervalId;
+      let isDesktop = window.innerWidth > 768;
+
+      function startScroll() {
+        if (!isDesktop) return;
+        intervalId = setInterval(() => {
+          container.scrollLeft += scrollSpeed;
+          // Reset when scrolled past original width
+          if (container.scrollLeft >= container.scrollWidth / 2) {
+            container.scrollLeft = 0;
+          }
+        }, 16); // ~60fps
+      }
+
+      function stopScroll() {
+        clearInterval(intervalId);
+      }
+
+      // Auto scroll on desktop
+      if (isDesktop) {
+        startScroll();
+      }
+
+      // Pause on hover
+      container.addEventListener('mouseenter', stopScroll);
+      container.addEventListener('mouseleave', () => {
+        if (isDesktop) startScroll();
+      });
+
+      // Handle window resize
+      window.addEventListener('resize', () => {
+        isDesktop = window.innerWidth > 768;
+        if (isDesktop && !intervalId) {
+          startScroll();
+        } else if (!isDesktop) {
+          stopScroll();
+        }
+      });
+    });
+  </script>
+
 
 
 
@@ -271,9 +320,6 @@
         </div>
       </div>
 
-
-      <button class="nav-btn prev" id="prevBtn">❮</button>
-      <button class="nav-btn next" id="nextBtn">❯ </button>
     </div>
   </section>
 
@@ -282,8 +328,6 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const slider = document.getElementById('slider');
-      const nextBtn = document.getElementById('nextBtn');
-      const prevBtn = document.getElementById('prevBtn');
       const slides = document.querySelectorAll('.slide');
       let index = 0;
       let interval;
@@ -294,13 +338,9 @@
       }
 
       function nextSlide() { showSlide(index + 1); }
-      function prevSlide() { showSlide(index - 1); }
 
       function startAutoSlide() { interval = setInterval(nextSlide, 2000); }
       function stopAutoSlide() { clearInterval(interval); }
-
-      nextBtn.addEventListener('click', nextSlide);
-      prevBtn.addEventListener('click', prevSlide);
 
       slider.addEventListener('mouseenter', stopAutoSlide);
       slider.addEventListener('mouseleave', startAutoSlide);

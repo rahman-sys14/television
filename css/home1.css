@@ -1,3 +1,14 @@
+/* ===== Global Color Theme ===== */
+:root {
+  --bg-main: #0b1020;
+  --bg-secondary: #11162a;
+  --bg-card: #161c36;
+  --accent: #4f8cff;
+  --glow-highlight: #2de2e6;
+  --text-primary: #ffffff;
+  --text-secondary: #b8c1ec;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -6,8 +17,8 @@
 
 body {
   font-family: "Poppins", sans-serif;
-  background:linear-gradient(to bottom, #3b2f2f, #4e342e);
-   color: #fff;
+  background: var(--bg-main);
+  color: var(--text-primary);
 }
 
 
@@ -208,34 +219,79 @@ body {
   position: relative;
   height: 100vh;
   width: 100%;
-  /*background: linear-gradient(135deg, #1a0f0f, #3b2f2f, #4e342e);*/
+  background: url('../assets/on set magic.avif') no-repeat center center / cover;
   display: flex;
   justify-content: center;
   align-items: center;
   text-align: center;
   color: #fff;
   overflow: hidden;
+  filter: brightness(0%) blur(10px);
+  transform: scale(1.2);
+  animation: tvPowerOn 3s ease-out forwards;
 }
 
 .overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(0, 0, 0, 0.8);
   z-index: 1;
+  animation: fadeOverlay 2s ease forwards 1s;
+}
+
+/* TV Power On Animation */
+@keyframes tvPowerOn {
+  0% {
+    filter: brightness(0%) blur(10px) contrast(0%);
+    transform: scale(1.2);
+    box-shadow: inset 0 0 100px rgba(0,0,0,1);
+  }
+  25% {
+    filter: brightness(20%) blur(8px) contrast(0.5);
+    transform: scale(1.15);
+    box-shadow: inset 0 0 80px rgba(255,255,255,0.1);
+  }
+  50% {
+    filter: brightness(40%) blur(5px) contrast(0.8);
+    transform: scale(1.1);
+    box-shadow: inset 0 0 60px rgba(255,255,255,0.2);
+  }
+  75% {
+    filter: brightness(55%) blur(2px) contrast(0.9);
+    transform: scale(1.05);
+    box-shadow: inset 0 0 40px rgba(255,255,255,0.3);
+  }
+  100% {
+    filter: brightness(70%) blur(0px) contrast(1);
+    transform: scale(1);
+    box-shadow: inset 0 0 20px rgba(255,255,255,0.4);
+  }
+}
+
+/* Fade Overlay */
+@keyframes fadeOverlay {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.3;
+  }
 }
 
 /* Content */
 .hero-content {
   position: relative;
   z-index: 2;
-  animation: fadeInUp 1.5s ease-out;
+  opacity: 0;
+  animation: fadeInText 2s ease forwards 1.5s;
 }
 
 .hero-title {
   font-size: 4rem;
   font-weight: 800;
-  letter-spacing: 2px;
-  animation: glow 3s ease-in-out infinite alternate;
+  letter-spacing: -10px;
+  opacity: 0;
+  animation: textReveal 1.5s ease forwards 2.5s;
 }
 
 .hero-title span {
@@ -246,7 +302,8 @@ body {
   margin-top: 20px;
   font-size: 1.3rem;
   color: #d7ccc8;
-  animation: fadeIn 2s ease forwards 1s;
+  opacity: 0;
+  animation: fadeInText 1s ease forwards 3s;
 }
 
 .watch-btn {
@@ -259,7 +316,39 @@ body {
   border-radius: 40px;
   text-decoration: none;
   transition: all 0.3s ease;
-  animation: fadeIn 2s ease forwards 2s;
+  opacity: 0;
+  animation: fadeInText 1s ease forwards 3.5s;
+}
+
+/* Text Reveal Animation */
+@keyframes textReveal {
+  0% {
+    opacity: 0;
+    letter-spacing: -15px;
+    transform: translateY(20px);
+  }
+  50% {
+    opacity: 0.5;
+    letter-spacing: -5px;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    letter-spacing: 2px;
+    transform: translateY(0);
+  }
+}
+
+/* Fade In Text */
+@keyframes fadeInText {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .watch-btn:hover {
@@ -322,7 +411,7 @@ body {
   width: 100%;
   min-height: 60vh;
   padding: 80px 5%;
- /* background: linear-gradient(135deg, #1a0f0f, #3b2f2f, #4e342e);*/
+  background: var(--bg-card);
   color: #fff;
   text-align: center;
   overflow: hidden;
@@ -332,14 +421,14 @@ body {
 .upcoming-section h2 {
   font-size: 2.8rem;
   font-weight: 800;
-  color: #ffcc80;
+  color: var(--accent);
   margin-bottom: 15px;
   animation: fadeInDown 1.2s ease;
 }
 
 .section-subtitle {
   font-size: 1.2rem;
-  color: #d7ccc8;
+  color: var(--text-secondary);
   margin-bottom: 50px;
   animation: fadeIn 1.5s ease;
 }
@@ -458,7 +547,7 @@ body {
 
 /*section3*/
 .behind-scenes {
-  /*background: linear-gradient(135deg, #1a0f0f, #3b2f2f, #4e342e);*/
+  background: var(--bg-card);
   color: #fff;
   padding: 100px 8%;
 }
@@ -492,21 +581,21 @@ body {
 .behind-text h2 {
   font-size: 2.5rem;
   margin-bottom: 20px;
-  color: #ffcc80;
+  color: var(--accent);
   animation: glow 3s ease-in-out infinite alternate;
 }
 
 .behind-text p {
   font-size: 1.2rem;
   line-height: 1.7;
-  color: #d7ccc8;
+  color: var(--text-secondary);
   margin-bottom: 30px;
 }
 
 .learn-more {
   display: inline-block;
   padding: 12px 30px;
-  background: #ffb74d;
+  background: var(--accent);
   color: #1b1b1b;
   border-radius: 40px;
   text-decoration: none;
@@ -515,8 +604,9 @@ body {
 }
 
 .learn-more:hover {
-  background: #ffa726;
+  background: var(--accent);
   transform: scale(1.05);
+  box-shadow: 0 0 20px var(--glow-highlight);
 }
 
 /* Responsive */
@@ -541,7 +631,7 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 100px 8%;
-  /*background: linear-gradient(135deg, #1a0f0f, #3b2f2f, #4e342e);*/
+  background: var(--bg-card);
   color: #fff;
   flex-wrap: wrap;
   overflow: hidden;
@@ -557,18 +647,18 @@ body {
 .watch-text h2 {
   font-size: 2.8rem;
   margin-bottom: 20px;
-  color: #ffcc80;
+  color: var(--accent);
 }
 
 .watch-text p {
   font-size: 1.1rem;
   line-height: 1.6;
-  color: #d7ccc8;
+  color: var(--text-secondary);
   margin-bottom: 25px;
 }
 
 .watch-btn {
-  background: #ffb74d;
+  background: var(--accent);
   color: #1b1b1b;
   padding: 12px 30px;
   border-radius: 30px;
@@ -578,8 +668,9 @@ body {
 }
 
 .watch-btn:hover {
-  background: #ffa726;
+  background: var(--accent);
   transform: scale(1.05);
+  box-shadow: 0 0 20px var(--glow-highlight);
 }
 
 /* Right image side */
@@ -669,7 +760,7 @@ body {
 
 /*section4 44444444*/
 .join-family {
-  /*background: linear-gradient(135deg, #543030, #3b2f2f, #573831);*/
+  background: var(--bg-secondary);
   color: #fff;
   padding: 100px 20px;
   text-align: center;
@@ -697,19 +788,19 @@ body {
   font-size: 2.8rem;
   font-weight: 800;
   margin-bottom: 20px;
-  color: #ffcc80;
+  color: var(--accent);
   animation: glow 3s ease-in-out infinite alternate;
 }
 
 .join-content p {
   font-size: 1.2rem;
-  color: #d7ccc8;
+  color: var(--text-secondary);
   line-height: 1.7;
   margin-bottom: 40px;
 }
 
 .join-btn {
-  background: #ffb74d;
+  background: var(--accent);
   color: #1b1b1b;
   padding: 14px 40px;
   font-weight: 700;
@@ -720,8 +811,9 @@ body {
 }
 
 .join-btn:hover {
-  background: #ffa726;
+  background: var(--accent);
   transform: scale(1.05);
+  box-shadow: 0 0 20px var(--glow-highlight);
 }
 
 /* Reuse Animations */
